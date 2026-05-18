@@ -51,19 +51,17 @@ def clean_text(text):
     text = re.sub(r'\s+', ' ', text).strip()
     return text
 
-# ✅ Lazy loading — model loads only on first prediction, not at startup
+# Lazy loading — model loads only on first prediction, not at startup
 _model = None
 _preprocessing = None
 
 def get_model():
     global _model, _preprocessing
     if _model is None:
-        from tensorflow.keras.models import model_from_json
-        with open("model_config.json", "r") as f:
-            model_json = f.read()
-        _model = model_from_json(model_json, custom_objects={'AttentionLayer': AttentionLayer})
-        _model.load_weights("model_weights.h5")
-        _model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+        from tensorflow.keras.models import load_model
+        # ✅ Load .h5 directly — no model_config.json needed
+        _model = load_model("disease_prediction_model.h5",
+                            custom_objects={'AttentionLayer': AttentionLayer})
 
     if _preprocessing is None:
         with open("preprocessing.pkl", "rb") as f:
@@ -91,9 +89,13 @@ def home():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    symptoms = request.form['symptoms']
-    prediction, confidence = predict_disease(symptoms)
-    return render_template('index.html', prediction=prediction, confidence=confidence, symptoms=symptoms)
+    try:
+        symptoms = request.form['symptoms']
+        prediction, confidence = predict_disease(symptoms)
+        return render_template('index.html', prediction=prediction, confidence=confidence, symptoms=symptoms)
+    except Exception as e:
+        import traceback
+        return f"<pre>{traceback.format_exc()}</pre>", 500
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
