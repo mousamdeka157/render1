@@ -1,0 +1,79 @@
+############################
+# 🔹 Python basics
+############################
+__pycache__/
+*.py[cod]
+*$py.class
+
+############################
+# 🔹 Virtual environments
+############################
+venv/
+env/
+myenv/
+.venv/
+ENV/
+
+############################
+# 🔹 Conda environments
+############################
+.env/
+conda-env/
+*.conda
+*.env
+
+############################
+# 🔹 Jupyter Notebook
+############################
+.ipynb_checkpoints/
+
+############################
+# 🔹 Logs & temp files
+############################
+*.log
+*.tmp
+*.swp
+
+############################
+# 🔹 OS files
+############################
+.DS_Store
+Thumbs.db
+
+
+############################
+# 🔹 Environment variables
+############################
+.env
+.env.*
+
+############################
+# 🔹 Build / cache
+############################
+build/
+dist/
+*.egg-info/
+
+############################
+# 🔹 IDE / Editor files
+############################
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+
+
+############################
+# 🔹 TensorFlow checkpoints
+############################
+checkpoints/
+*.ckpt
+*.ckpt.*
+*.pb
+*.tflite
+
+############################
+# 🔹 Cache from libraries
+############################
+.cache/
