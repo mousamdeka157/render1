@@ -1,7 +1,10 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DISEASE PREDICTION POWERED BY MEDTRUST</title>
 
 <style>
@@ -70,6 +73,7 @@ textarea {
     border: 1px solid #cbd5e1;
     font-size: 14px;
     outline: none;
+    box-sizing: border-box;
 }
 
 textarea:focus {
@@ -131,6 +135,55 @@ button:hover {
     display: block;
     margin-bottom: 5px;
 }
+
+/* ─── MOBILE VIEW ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+
+    .wrapper {
+        padding: 0 16px 32px;
+    }
+
+    .container {
+        margin-top: 28px;
+        width: 100%;
+        padding: 28px 20px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .logo img {
+        width: 64px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    textarea {
+        font-size: 15px;   /* prevents iOS auto-zoom on focus */
+        height: 110px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 13px;
+    }
+
+    .result {
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .disclaimer {
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 14px;
+        box-sizing: border-box;
+        padding: 18px 16px;
+    }
+}
+/* ─────────────────────────────────────────────────────────────────────────── */
 </style>
 </head>
 
@@ -177,3 +230,8 @@ button:hover {
 
 </body>
 </html>
+
+
+
+
+
